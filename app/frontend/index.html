@@ -3,52 +3,60 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Federated GAT-IDS Production Web Dashboard</title>
+  <title>Closed-Loop Explainable Federated GAT-IDS</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     .tab-active {
       border-bottom: 2px solid #3b82f6;
-      color: #3b82f6;
+      color: #60a5fa;
       font-weight: 600;
     }
     .badge {
       padding: 0.2rem 0.6rem;
       border-radius: 9999px;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
     }
     .dropzone-active {
       border-color: #3b82f6 !important;
-      background-color: rgba(59, 130, 246, 0.1) !important;
+      background-color: rgba(59, 130, 246, 0.12) !important;
     }
   </style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen p-4 sm:p-6 font-sans antialiased">
   <div class="max-w-7xl mx-auto space-y-6">
-    
+
     <!-- Top Header Navigation -->
-    <header class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+    <header class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-lg flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
       <div>
-        <div class="flex items-center gap-2">
-          <span class="badge bg-blue-500/20 text-blue-400 border border-blue-500/30">FastAPI & PyTorch GAT Backend</span>
-          <span id="apiStatusBadge" class="badge bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">API Online</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="badge bg-blue-500/20 text-blue-400 border border-blue-500/30">Closed-Loop Explainable FL-IDS</span>
+          <span id="apiStatusBadge" class="badge bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">Checking API...</span>
+          <span id="ckptStatusBadge" class="badge bg-purple-500/20 text-purple-300 border border-purple-500/30">Model Loading...</span>
         </div>
         <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-2">
-          Federated GAT Intrusion Detection System
+          Explainable Federated GAT Cyber Defense Platform
         </h1>
         <p class="text-sm text-slate-400">
-          Cross-Enterprise Cyber Threat Analytics & Behavioral $k$-NN Graph Attention Networks
+          Real-Time Multi-Class Detection &bull; SHAP Feature Attribution &bull; Threat Severity Scoring &bull; Autonomous Incident Response
         </p>
       </div>
-      <div class="flex items-center gap-3">
-        <div class="text-right hidden sm:block">
-          <p class="text-xs text-slate-400">Global Acc / Weighted F1</p>
-          <p class="text-lg font-bold text-emerald-400">96.47% / 96.60%</p>
+      <div class="flex flex-wrap items-center gap-3">
+        <div>
+          <label class="block text-[11px] text-slate-400 mb-1">Active PyTorch Checkpoint</label>
+          <select id="modelSelector" onchange="switchModelAPI()" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500">
+            <option value="federated_non_iid">Federated Non-IID (&alpha;=0.5) [96.47%]</option>
+            <option value="federated_iid">Federated IID [95.93%]</option>
+            <option value="centralized">Centralized Residual GAT [97.34%]</option>
+          </select>
         </div>
-        <button onclick="switchTab('simulator')" class="bg-blue-600 hover:bg-blue-500 text-white font-medium px-4 py-2 rounded-xl transition shadow flex items-center gap-2 text-sm">
+        <button onclick="switchTab('simulator')" class="bg-blue-600 hover:bg-blue-500 text-white font-medium px-4 py-2.5 rounded-xl transition shadow flex items-center gap-2 text-sm mt-4 sm:mt-0">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-          Live Threat Auditor
+          Closed-Loop Analyzer
         </button>
       </div>
     </header>
@@ -56,7 +64,7 @@
     <!-- Key KPI Cards Banner -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-sm">
-        <p class="text-xs font-medium text-slate-400">Centralized GAT Model</p>
+        <p class="text-xs font-medium text-slate-400">Centralized Residual GAT</p>
         <p class="text-2xl font-bold text-blue-400 mt-1">97.34% <span class="text-xs text-slate-400 font-normal">Acc</span></p>
         <div class="flex justify-between text-xs mt-2 text-slate-400">
           <span>Weighted F1: <b class="text-slate-200">97.47%</b></span>
@@ -72,35 +80,356 @@
         </div>
       </div>
       <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-sm">
-        <p class="text-xs font-medium text-slate-400">Federated IID Split</p>
-        <p class="text-2xl font-bold text-purple-400 mt-1">95.93% <span class="text-xs text-slate-400 font-normal">Acc</span></p>
+        <p class="text-xs font-medium text-slate-400">Explainability &amp; Closed-Loop</p>
+        <p class="text-2xl font-bold text-purple-400 mt-1">SHAP + SOC</p>
         <div class="flex justify-between text-xs mt-2 text-slate-400">
-          <span>Weighted F1: <b class="text-slate-200">96.13%</b></span>
-          <span>Macro F1: <b class="text-slate-200">0.5835</b></span>
+          <span>Attribution: <b class="text-slate-200">70 Features</b></span>
+          <span>Severity: <b class="text-slate-200">4 Tiers</b></span>
         </div>
       </div>
       <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 shadow-sm">
-        <p class="text-xs font-medium text-slate-400">Graph & FL Architecture</p>
-        <p class="text-2xl font-bold text-amber-400 mt-1">5 Clients</p>
+        <p class="text-xs font-medium text-slate-400">Active SOC Incidents</p>
+        <p class="text-2xl font-bold text-amber-400 mt-1" id="kpiIncidentCount">3</p>
         <div class="flex justify-between text-xs mt-2 text-slate-400">
-          <span>$k$-NN Edges: <b class="text-slate-200">k=10</b></span>
-          <span>Features: <b class="text-slate-200">70-D</b></span>
+          <span>Feedback Buffer: <b class="text-slate-200" id="kpiBufferCount">0</b></span>
+          <span>Clients: <b class="text-slate-200">5 Orgs</b></span>
         </div>
       </div>
     </div>
 
     <!-- Main Navigation Tabs -->
     <div class="border-b border-slate-800 flex gap-6 text-sm overflow-x-auto">
-      <button onclick="switchTab('analytics')" id="tab-analytics" class="pb-3 px-1 tab-active transition">Performance Analytics</button>
-      <button onclick="switchTab('simulator')" id="tab-simulator" class="pb-3 px-1 text-slate-400 hover:text-white transition">Live Threat Classifier & CSV Audit</button>
-      <button onclick="switchTab('fl-dist')" id="tab-fl-dist" class="pb-3 px-1 text-slate-400 hover:text-white transition">Federated Learning Monitor</button>
-      <button onclick="switchTab('knn-viz')" id="tab-knn-viz" class="pb-3 px-1 text-slate-400 hover:text-white transition">Behavioral $k$-NN Graph Inspector</button>
+      <button onclick="switchTab('simulator')" id="tab-simulator" class="pb-3 px-1 tab-active transition whitespace-nowrap">Closed-Loop Analyzer &amp; SHAP XAI</button>
+      <button onclick="switchTab('incidents')" id="tab-incidents" class="pb-3 px-1 text-slate-400 hover:text-white transition whitespace-nowrap">Incident Response &amp; Feedback Loop</button>
+      <button onclick="switchTab('analytics')" id="tab-analytics" class="pb-3 px-1 text-slate-400 hover:text-white transition whitespace-nowrap">Model Evaluation &amp; Tables</button>
+      <button onclick="switchTab('fl-dist')" id="tab-fl-dist" class="pb-3 px-1 text-slate-400 hover:text-white transition whitespace-nowrap">Federated Learning Monitor</button>
+      <button onclick="switchTab('knn-viz')" id="tab-knn-viz" class="pb-3 px-1 text-slate-400 hover:text-white transition whitespace-nowrap">Behavioral <i>k</i>-NN &amp; Attention Graph</button>
     </div>
 
-    <!-- TAB 1: PERFORMANCE ANALYTICS -->
-    <div id="panel-analytics" class="space-y-6">
+    <!-- TAB 1 (DEFAULT): CLOSED-LOOP THREAT ANALYZER, SHAP XAI, SEVERITY & RESPONSE -->
+    <div id="panel-simulator" class="space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <!-- Left Sidebar: Real CICIDS2017 Sample Loader + Manual Sliders -->
+        <div class="space-y-6">
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-sm space-y-4">
+            <h3 class="font-semibold text-lg text-white border-b border-slate-800 pb-3">Traffic Flow Input</h3>
+
+            <!-- Real CICIDS2017 Sample Selector -->
+            <div>
+              <label class="text-xs font-medium text-blue-300">Load Real CICIDS2017 Test Flow (70-D)</label>
+              <select id="realSampleSelect" onchange="loadRealSample()" class="w-full mt-1 bg-slate-950 border border-blue-500/40 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-400">
+                <option value="">Loading real CICIDS2017 samples...</option>
+              </select>
+              <p class="text-[11px] text-slate-400 mt-1" id="sampleGroundTruthNote">Select any real held-out test flow to classify with the trained GAT checkpoint.</p>
+            </div>
+
+            <div>
+              <label class="text-xs font-medium text-slate-300">Source Enterprise Organization</label>
+              <select id="sourceOrgSelect" class="w-full mt-1 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500">
+                <option value="Org A (Enterprise HQ)">Org A (Enterprise HQ)</option>
+                <option value="Org B (Data Center)">Org B (Data Center)</option>
+                <option value="Org C (Branch Office)">Org C (Branch Office)</option>
+                <option value="Org D (Cloud Subnet)">Org D (Cloud Subnet)</option>
+                <option value="Org E (DMZ Gateway)">Org E (DMZ Gateway)</option>
+              </select>
+            </div>
+
+            <div class="border-t border-slate-800 pt-3 space-y-3">
+              <p class="text-xs font-medium text-slate-400">Or Adjust Telemetry Manually (Overrides 70-D Sample)</p>
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="text-slate-300">Flow Duration (&mu;s)</span>
+                  <span class="text-blue-400 font-mono" id="valDuration">1,240</span>
+                </div>
+                <input type="range" id="inputDuration" min="10" max="1000000" value="1240" oninput="onManualSliderChange()" class="w-full">
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="text-slate-300">Forward Packet Count</span>
+                  <span class="text-blue-400 font-mono" id="valPackets">12</span>
+                </div>
+                <input type="range" id="inputPackets" min="1" max="500" value="12" oninput="onManualSliderChange()" class="w-full">
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="text-slate-300">Packet Length Mean (Bytes)</span>
+                  <span class="text-blue-400 font-mono" id="valPktLen">142</span>
+                </div>
+                <input type="range" id="inputPktLen" min="20" max="1500" value="142" oninput="onManualSliderChange()" class="w-full">
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="text-slate-300">Flow IAT Mean (&mu;s)</span>
+                  <span class="text-blue-400 font-mono" id="valIAT">45.2</span>
+                </div>
+                <input type="range" id="inputIAT" min="0" max="500000" value="45" oninput="onManualSliderChange()" class="w-full">
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between text-xs pt-1">
+              <label class="flex items-center gap-2 text-slate-300 cursor-pointer">
+                <input type="checkbox" id="autoMitigateToggle" checked class="rounded bg-slate-950 border-slate-700 text-blue-500">
+                Autonomous Mitigation (Critical/High)
+              </label>
+            </div>
+
+            <button onclick="runClosedLoopAnalysis(true)" id="analyzeBtn" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-medium py-2.5 rounded-xl transition shadow flex items-center justify-center gap-2 text-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              Run Closed-Loop GAT + SHAP Analysis
+            </button>
+          </div>
+
+          <!-- Batch CSV Traffic Audit Card -->
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-sm space-y-4">
+            <h3 class="font-semibold text-base text-white">Batch CSV Traffic File Audit</h3>
+            <p class="text-xs text-slate-400">Upload CICIDS2017 CSV flows for automated graph classification, severity triage, and SHAP top-threat audit.</p>
+
+            <div id="dropzone" onclick="document.getElementById('csvFileInput').click()" class="border-2 border-dashed border-slate-700 hover:border-blue-500 rounded-xl p-5 text-center cursor-pointer transition bg-slate-950/60">
+              <svg class="w-8 h-8 mx-auto text-slate-500 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 0115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+              <p class="text-xs font-medium text-slate-300">Click to select CSV or drag &amp; drop</p>
+              <input type="file" id="csvFileInput" accept=".csv" class="hidden" onchange="uploadCSVFile(this.files[0])">
+            </div>
+
+            <div id="csvResultContainer" class="hidden bg-slate-950 rounded-xl p-4 border border-slate-800 space-y-3">
+              <div class="flex justify-between items-center text-xs">
+                <span class="text-slate-400">File: <b id="csvFilename" class="text-white">flows.csv</b></span>
+                <span class="badge bg-blue-500/20 text-blue-400" id="csvTotalFlows">0 Flows</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                <div class="bg-slate-900 p-2 rounded-lg"><p class="text-slate-400">Benign</p><p class="text-sm font-bold text-emerald-400" id="csvBenignCount">0</p></div>
+                <div class="bg-slate-900 p-2 rounded-lg"><p class="text-slate-400">Malicious</p><p class="text-sm font-bold text-rose-400" id="csvMaliciousCount">0</p></div>
+                <div class="bg-slate-900 p-2 rounded-lg"><p class="text-slate-400">Threat Ratio</p><p class="text-sm font-bold text-amber-400" id="csvThreatPct">0%</p></div>
+              </div>
+              <div class="text-[11px] text-slate-400" id="csvSeverityBreakdown"></div>
+              <div class="text-[11px] text-blue-300 bg-blue-950/30 border border-blue-900/40 rounded-lg p-2 hidden" id="csvTopShapSummary"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 2 Columns: Detection + Severity + SHAP XAI + Autonomous Response -->
+        <div class="lg:col-span-2 space-y-6">
+
+          <!-- 1 & 2: GAT Prediction + Threat Severity Assessment Row -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Detection Output Card -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-sm space-y-4">
+              <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <div>
+                  <h3 class="font-semibold text-base text-white">1. Residual GAT Classification</h3>
+                  <p class="text-[11px] text-slate-400">Evaluated inside 65-node behavioral <i>k</i>-NN graph</p>
+                </div>
+                <span id="predStatusBadge" class="badge bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">READY</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div class="bg-slate-950 rounded-xl p-3 border border-slate-800">
+                  <p class="text-[11px] text-slate-400">Predicted Class</p>
+                  <p class="text-lg font-bold text-white mt-0.5 truncate" id="predClassLabel">--</p>
+                </div>
+                <div class="bg-slate-950 rounded-xl p-3 border border-slate-800">
+                  <p class="text-[11px] text-slate-400">Softmax Confidence</p>
+                  <p class="text-lg font-bold text-emerald-400 mt-0.5" id="predConfidence">--%</p>
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                <p class="text-xs font-semibold text-slate-300">Top-3 Multi-Class Probabilities</p>
+                <div class="space-y-2" id="softmaxBars"></div>
+              </div>
+            </div>
+
+            <!-- Threat Severity Assessment Card -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-sm space-y-4">
+              <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <div>
+                  <h3 class="font-semibold text-base text-white">2. Threat Severity Assessment</h3>
+                  <p class="text-[11px] text-slate-400">Risk scoring across impact, confidence &amp; graph density</p>
+                </div>
+                <span id="sevLevelBadge" class="badge bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">LOW</span>
+              </div>
+
+              <div class="bg-slate-950 rounded-xl p-3.5 border border-slate-800 space-y-2">
+                <div class="flex justify-between items-center text-xs">
+                  <span class="text-slate-400">Composite Risk Score</span>
+                  <span class="text-lg font-bold text-white" id="sevRiskScore">0 / 100</span>
+                </div>
+                <div class="w-full bg-slate-800 rounded-full h-2.5">
+                  <div id="sevRiskBar" class="bg-emerald-500 h-2.5 rounded-full transition-all" style="width: 5%"></div>
+                </div>
+                <div class="flex justify-between text-[11px] text-slate-400 pt-1">
+                  <span>Category: <b id="sevCategory" class="text-slate-200">--</b></span>
+                  <span>SLA: <b id="sevSla" class="text-amber-300">--</b></span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2 text-[11px]" id="sevFactorsGrid">
+                <div class="bg-slate-950 p-2 rounded-lg border border-slate-800/80"><span class="text-slate-400">Attack Impact:</span> <b class="text-slate-200" id="facImpact">0</b></div>
+                <div class="bg-slate-950 p-2 rounded-lg border border-slate-800/80"><span class="text-slate-400">Behavior Anomaly:</span> <b class="text-slate-200" id="facBehavior">0</b></div>
+                <div class="bg-slate-950 p-2 rounded-lg border border-slate-800/80"><span class="text-slate-400"><i>k</i>-NN Malicious %:</span> <b class="text-slate-200" id="facNeighbors">0%</b></div>
+                <div class="bg-slate-950 p-2 rounded-lg border border-slate-800/80"><span class="text-slate-400">CWE Reference:</span> <b class="text-blue-300" id="facCwe">None</b></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3: Explainable AI (SHAP GradientExplainer) Card -->
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-sm space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
+              <div>
+                <h3 class="font-semibold text-base text-white">3. Explainable AI (SHAP Feature Attribution)</h3>
+                <p class="text-xs text-slate-400" id="shapSummaryText">Running SHAP GradientExplainer across 70 behavioral network features...</p>
+              </div>
+              <span id="shapMethodBadge" class="badge bg-purple-500/20 text-purple-300 border border-purple-500/30">SHAP GradientExplainer</span>
+            </div>
+
+            <div class="space-y-2.5" id="shapFeatureBars">
+              <!-- Populated dynamically with SHAP top drivers -->
+            </div>
+          </div>
+
+          <!-- 4: Autonomous Incident Response Playbook & Closed-Loop Feedback -->
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-sm space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
+              <div>
+                <h3 class="font-semibold text-base text-white">4. Intelligent Response &amp; Closed-Loop Mitigation</h3>
+                <p class="text-xs text-slate-400">Automated playbook selection + analyst closed-loop verification</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="playbookIdBadge" class="badge bg-slate-800 text-slate-300">PB-000</span>
+                <span id="execModeBadge" class="badge bg-blue-500/20 text-blue-300">Passive</span>
+              </div>
+            </div>
+
+            <div class="bg-slate-950 rounded-xl p-4 border border-slate-800 space-y-3">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <p class="text-[11px] text-slate-400">Recommended Primary Mitigation</p>
+                  <p class="text-base font-bold text-amber-300" id="respPrimaryAction">--</p>
+                </div>
+                <span id="incidentStatusBadge" class="badge bg-slate-800 text-slate-300">No Active Incident</span>
+              </div>
+
+              <ul class="list-disc list-inside text-xs text-slate-300 space-y-1" id="respStepsList"></ul>
+
+              <div class="bg-slate-900 rounded-lg p-2.5 border border-slate-800 font-mono text-[11px] text-emerald-300 overflow-x-auto" id="respCommandBox">
+                # Enforcement command will appear here
+              </div>
+            </div>
+
+            <!-- Action & Closed-Loop Feedback Buttons -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <div class="flex flex-wrap gap-2">
+                <button onclick="executeCurrentPlaybook()" id="btnExecuteMitigation" class="bg-rose-600 hover:bg-rose-500 disabled:opacity-40 text-white text-xs font-semibold px-3.5 py-2 rounded-xl transition">
+                  Execute Mitigation Action
+                </button>
+                <button onclick="submitFeedbackForCurrent(false)" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-3.5 py-2 rounded-xl transition">
+                  Confirm True Positive
+                </button>
+                <button onclick="submitFeedbackForCurrent(true)" class="bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold px-3.5 py-2 rounded-xl transition">
+                  Flag False Positive &rarr; Retrain Buffer
+                </button>
+              </div>
+              <span class="text-xs text-slate-400" id="closedLoopInlineMsg"></span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: AUTONOMOUS INCIDENT RESPONSE & CLOSED-LOOP FEEDBACK -->
+    <div id="panel-incidents" class="hidden space-y-6">
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-4">
+        <div class="bg-slate-900 border border-rose-900/50 rounded-xl p-4">
+          <p class="text-xs text-slate-400">Critical Severity</p>
+          <p class="text-2xl font-bold text-rose-400 mt-1" id="sevCountCritical">0</p>
+        </div>
+        <div class="bg-slate-900 border border-orange-900/50 rounded-xl p-4">
+          <p class="text-xs text-slate-400">High Severity</p>
+          <p class="text-2xl font-bold text-orange-400 mt-1" id="sevCountHigh">0</p>
+        </div>
+        <div class="bg-slate-900 border border-amber-900/50 rounded-xl p-4">
+          <p class="text-xs text-slate-400">Medium Severity</p>
+          <p class="text-2xl font-bold text-amber-400 mt-1" id="sevCountMedium">0</p>
+        </div>
+        <div class="bg-slate-900 border border-emerald-900/50 rounded-xl p-4">
+          <p class="text-xs text-slate-400">Low Severity</p>
+          <p class="text-2xl font-bold text-emerald-400 mt-1" id="sevCountLow">0</p>
+        </div>
+        <div class="bg-slate-900 border border-purple-900/50 rounded-xl p-4 col-span-2 sm:col-span-1">
+          <p class="text-xs text-slate-400">Feedback Buffer</p>
+          <p class="text-2xl font-bold text-purple-400 mt-1" id="clBufferCount">0</p>
+        </div>
+      </div>
+
+      <!-- Active SOC Incident Queue -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="font-semibold text-lg text-white">Autonomous Incident Response Queue</h3>
+            <p class="text-xs text-slate-400">Real-time threat detections enriched with SHAP triggers, severity scores, and automated playbooks</p>
+          </div>
+          <button onclick="loadIncidentsAPI()" class="bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 px-3 py-1.5 rounded-xl">Refresh Queue</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs text-slate-300">
+            <thead class="bg-slate-800/80 uppercase text-slate-400 border-b border-slate-700">
+              <tr>
+                <th class="py-3 px-3">ID</th>
+                <th class="py-3 px-3">Organization</th>
+                <th class="py-3 px-3">Attack Class</th>
+                <th class="py-3 px-3">Severity (Score)</th>
+                <th class="py-3 px-3">Top SHAP Trigger</th>
+                <th class="py-3 px-3">Playbook Action</th>
+                <th class="py-3 px-3">Status</th>
+                <th class="py-3 px-3">SOC Action</th>
+              </tr>
+            </thead>
+            <tbody id="incidentTableBody" class="divide-y divide-slate-800"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Closed-Loop Feedback & Federated Adaptation Console -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="font-semibold text-lg text-white">Closed-Loop Analyst Feedback &amp; Federated Adaptation</h3>
+            <p class="text-xs text-slate-400">Verified analyst verdicts flow back into enterprise clients for incremental FedAvg model refinement</p>
+          </div>
+          <button onclick="triggerClosedLoopAdaptAPI()" class="bg-purple-600 hover:bg-purple-500 text-white font-medium px-4 py-2 rounded-xl text-xs transition">
+            Trigger Closed-Loop FedAvg Adaptation
+          </button>
+        </div>
+
+        <div id="adaptationStatusBox" class="bg-slate-950 rounded-xl p-3 border border-slate-800 text-xs font-mono text-purple-300">
+          Closed-Loop Controller: Monitoring analyst feedback queue across 5 federated clients.
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs text-slate-300">
+            <thead class="bg-slate-800/80 uppercase text-slate-400 border-b border-slate-700">
+              <tr>
+                <th class="py-2.5 px-3">Feedback ID</th>
+                <th class="py-2.5 px-3">Client Org</th>
+                <th class="py-2.5 px-3">Model Prediction</th>
+                <th class="py-2.5 px-3">Verified Label</th>
+                <th class="py-2.5 px-3">Verdict</th>
+                <th class="py-2.5 px-3">Timestamp</th>
+              </tr>
+            </thead>
+            <tbody id="feedbackTableBody" class="divide-y divide-slate-800"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: PERFORMANCE ANALYTICS & PAPER TABLES -->
+    <div id="panel-analytics" class="hidden space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- Chart 1: Literature Baseline Comparison -->
         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-sm">
           <div class="flex items-center justify-between mb-4">
             <div>
@@ -109,12 +438,9 @@
             </div>
             <span class="badge bg-slate-800 text-slate-300">Table III</span>
           </div>
-          <div class="h-64">
-            <canvas id="chartLiterature"></canvas>
-          </div>
+          <div class="h-64"><canvas id="chartLiterature"></canvas></div>
         </div>
 
-        <!-- Chart 2: Model Setting Breakdown -->
         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-sm">
           <div class="flex items-center justify-between mb-4">
             <div>
@@ -123,9 +449,7 @@
             </div>
             <span class="badge bg-blue-900/40 text-blue-300">Proposed Models</span>
           </div>
-          <div class="h-64">
-            <canvas id="chartRegimes"></canvas>
-          </div>
+          <div class="h-64"><canvas id="chartRegimes"></canvas></div>
         </div>
       </div>
 
@@ -136,9 +460,7 @@
             <h3 class="font-semibold text-lg text-white">Class-Wise Performance Breakdown (Table II)</h3>
             <p class="text-xs text-slate-400">Performance metrics across all 13 attack categories under sublinear power-scaled loss weighting</p>
           </div>
-          <div class="flex items-center gap-2">
-            <input type="text" id="classSearch" onkeyup="filterTable()" placeholder="Search attack class..." class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500">
-          </div>
+          <input type="text" id="classSearch" onkeyup="filterTable()" placeholder="Search attack class..." class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500">
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left text-xs text-slate-300" id="classTable">
@@ -153,9 +475,7 @@
                 <th class="py-3 px-4">Status</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-slate-800" id="classTableBody">
-              <!-- Dynamically populated via API -->
-            </tbody>
+            <tbody class="divide-y divide-slate-800" id="classTableBody"></tbody>
             <tfoot class="bg-slate-800/90 font-bold border-t border-slate-700 text-white">
               <tr>
                 <td class="py-3 px-4">Macro Average</td>
@@ -172,133 +492,7 @@
       </div>
     </div>
 
-    <!-- TAB 2: LIVE THREAT CLASSIFIER & CSV AUDIT -->
-    <div id="panel-simulator" class="hidden space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        
-        <!-- Interactive Form & Preset Loader -->
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-sm space-y-4">
-          <h3 class="font-semibold text-lg text-white border-b border-slate-800 pb-3">Flow Feature Simulator</h3>
-          
-          <div>
-            <label class="text-xs font-medium text-slate-300">Preset Traffic Profile</label>
-            <select id="presetSelect" onchange="loadPreset()" class="w-full mt-1 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500">
-              <option value="benign">Standard Benign Traffic</option>
-              <option value="dos_hulk">DoS Hulk Flood</option>
-              <option value="portscan">PortScan Sequence</option>
-              <option value="patator">SSH-Patator Brute-Force</option>
-              <option value="bot">Botnet Command & Control</option>
-            </select>
-          </div>
-
-          <div>
-            <div class="flex justify-between text-xs mb-1">
-              <span class="text-slate-300">Flow Duration (&mu;s)</span>
-              <span class="text-blue-400 font-mono" id="valDuration">1,240</span>
-            </div>
-            <input type="range" id="inputDuration" min="10" max="1000000" value="1240" oninput="updateSliders()" class="w-full">
-          </div>
-
-          <div>
-            <div class="flex justify-between text-xs mb-1">
-              <span class="text-slate-300">Forward Packet Count</span>
-              <span class="text-blue-400 font-mono" id="valPackets">12</span>
-            </div>
-            <input type="range" id="inputPackets" min="1" max="500" value="12" oninput="updateSliders()" class="w-full">
-          </div>
-
-          <div>
-            <div class="flex justify-between text-xs mb-1">
-              <span class="text-slate-300">Average Packet Size (Bytes)</span>
-              <span class="text-blue-400 font-mono" id="valPktLen">142</span>
-            </div>
-            <input type="range" id="inputPktLen" min="20" max="1500" value="142" oninput="updateSliders()" class="w-full">
-          </div>
-
-          <div>
-            <div class="flex justify-between text-xs mb-1">
-              <span class="text-slate-300">IAT Mean (Inter-Arrival Time)</span>
-              <span class="text-blue-400 font-mono" id="valIAT">45.2</span>
-            </div>
-            <input type="range" id="inputIAT" min="0" max="500" value="45" oninput="updateSliders()" class="w-full">
-          </div>
-
-          <button onclick="runGATInferenceAPI()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-medium py-2.5 rounded-xl transition shadow flex items-center justify-center gap-2 text-sm">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-            Execute REST API Inference
-          </button>
-        </div>
-
-        <!-- Real-Time Prediction Output & CSV Dropzone -->
-        <div class="lg:col-span-2 space-y-6">
-          
-          <!-- Live Prediction Result Card -->
-          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-sm space-y-6">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-              <div>
-                <h3 class="font-semibold text-lg text-white">GAT Model Prediction & Attention Output</h3>
-                <p class="text-xs text-slate-400">2-Layer Residual GAT Softmax Output & Attention Neighborhood</p>
-              </div>
-              <span id="predStatusBadge" class="badge bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">BENIGN TRAFFIC</span>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div class="bg-slate-950 rounded-xl p-4 border border-slate-800">
-                <p class="text-xs text-slate-400">Predicted Attack Label</p>
-                <p class="text-xl font-bold text-white mt-1" id="predClassLabel">BENIGN</p>
-              </div>
-              <div class="bg-slate-950 rounded-xl p-4 border border-slate-800">
-                <p class="text-xs text-slate-400">Softmax Confidence</p>
-                <p class="text-xl font-bold text-emerald-400 mt-1" id="predConfidence">99.42%</p>
-              </div>
-              <div class="bg-slate-950 rounded-xl p-4 border border-slate-800">
-                <p class="text-xs text-slate-400">Malicious Threat Status</p>
-                <p class="text-xl font-bold text-blue-400 mt-1" id="predMaliciousStatus">CLEAR</p>
-              </div>
-            </div>
-
-            <!-- Softmax Distribution Bar -->
-            <div class="space-y-2">
-              <p class="text-xs font-semibold text-slate-300">Top Multi-Class Softmax Probability Distribution</p>
-              <div class="space-y-2" id="softmaxBars">
-                <!-- Dynamically filled -->
-              </div>
-            </div>
-          </div>
-
-          <!-- CSV File Dropzone Card -->
-          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-sm space-y-4">
-            <h3 class="font-semibold text-lg text-white">Batch CSV Traffic File Audit</h3>
-            <p class="text-xs text-slate-400">Upload raw CICIDS2017 CSV flow records for automated batch GAT graph classification</p>
-
-            <div id="dropzone" onclick="document.getElementById('csvFileInput').click()" class="border-2 border-dashed border-slate-700 hover:border-blue-500 rounded-xl p-6 text-center cursor-pointer transition bg-slate-950/60">
-              <svg class="w-10 h-10 mx-auto text-slate-500 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 0115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
-              <p class="text-sm font-medium text-slate-300">Click to select CSV or drag & drop file here</p>
-              <p class="text-xs text-slate-500 mt-1">Supports raw tabular flow features (.csv)</p>
-              <input type="file" id="csvFileInput" accept=".csv" class="hidden" onchange="uploadCSVFile(this.files[0])">
-            </div>
-
-            <!-- CSV Results Output -->
-            <div id="csvResultContainer" class="hidden bg-slate-950 rounded-xl p-4 border border-slate-800 space-y-3">
-              <div class="flex justify-between items-center text-xs">
-                <span class="text-slate-400">Audited File: <b id="csvFilename" class="text-white">flows.csv</b></span>
-                <span class="badge bg-blue-500/20 text-blue-400" id="csvTotalFlows">100 Flows</span>
-              </div>
-              <div class="grid grid-cols-3 gap-2 text-center text-xs">
-                <div class="bg-slate-900 p-2 rounded-lg"><p class="text-slate-400">Benign</p><p class="text-sm font-bold text-emerald-400" id="csvBenignCount">85</p></div>
-                <div class="bg-slate-900 p-2 rounded-lg"><p class="text-slate-400">Malicious</p><p class="text-sm font-bold text-rose-400" id="csvMaliciousCount">15</p></div>
-                <div class="bg-slate-900 p-2 rounded-lg"><p class="text-slate-400">Threat Ratio</p><p class="text-sm font-bold text-amber-400" id="csvThreatPct">15.0%</p></div>
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-    </div>
-
-    <!-- TAB 3: FEDERATED LEARNING MONITOR -->
+    <!-- TAB 4: FEDERATED LEARNING MONITOR -->
     <div id="panel-fl-dist" class="hidden space-y-6">
       <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-sm space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -312,43 +506,50 @@
           </button>
         </div>
 
-        <div class="h-80">
-          <canvas id="chartDirichlet"></canvas>
-        </div>
+        <div class="h-80"><canvas id="chartDirichlet"></canvas></div>
 
-        <!-- Simulation Progress & Log -->
         <div id="fedSimLog" class="bg-slate-950 rounded-xl p-4 border border-slate-800 text-xs font-mono text-slate-300">
           <span class="text-purple-400">FedAvg Server Log:</span> Initialized 5 client models under Dirichlet skew (&alpha;=0.5). Ready for round aggregation.
         </div>
       </div>
     </div>
 
-    <!-- TAB 4: k-NN GRAPH INSPECTOR -->
+    <!-- TAB 5: BEHAVIORAL k-NN & ATTENTION GRAPH INSPECTOR -->
     <div id="panel-knn-viz" class="hidden space-y-6">
-      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-sm">
-        <h3 class="font-semibold text-lg text-white mb-1">Behavioral $k$-NN Feature Similarity Graph Inspector</h3>
-        <p class="text-xs text-slate-400 mb-4">Nodes represent flow records (70-D vectors); edges connect $k=10$ nearest neighbors in Euclidean distance space ($s_{ij} = \frac{1}{1 + d_{ij}}$)</p>
-        
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="font-semibold text-lg text-white">Live Behavioral <i>k</i>-NN &amp; GAT Attention Neighborhood</h3>
+            <p class="text-xs text-slate-400">Displays the actual <i>k</i>=10 nearest neighbor flows and learned GATConv attention weights (&alpha;<sub>ij</sub>) for the last analyzed flow</p>
+          </div>
+          <span class="badge bg-blue-500/20 text-blue-300" id="knnTargetLabel">Target: BENIGN</span>
+        </div>
+
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="bg-slate-950 rounded-xl p-6 border border-slate-800 flex flex-col items-center justify-center text-center relative overflow-hidden">
-            <canvas id="canvasGraph" width="400" height="300" class="w-full h-64"></canvas>
-            <p class="text-xs text-slate-400 mt-2">Interactive $k$-NN Graph Neighborhood ($k=10$)</p>
+          <div class="bg-slate-950 rounded-xl p-4 border border-slate-800 flex flex-col items-center justify-center">
+            <canvas id="canvasGraph" width="460" height="320" class="w-full h-72"></canvas>
+            <p class="text-[11px] text-slate-400 mt-2">Node thickness &amp; labels reflect learned GAT attention (&alpha;<sub>ij</sub>) and similarity (<i>s</i><sub>ij</sub>)</p>
           </div>
           <div class="space-y-4 text-xs text-slate-300">
-            <div class="bg-slate-800/60 rounded-xl p-4 border border-slate-700">
-              <h4 class="font-bold text-white mb-2">Graph Construction Rules</h4>
-              <ul class="space-y-1.5 list-disc list-inside text-slate-400">
-                <li><b class="text-slate-200">Non-Identifier Standard:</b> IP addresses and ports are stripped to ensure cross-enterprise generalization.</li>
-                <li><b class="text-slate-200">Similarity Edge Weight:</b> $s_{ij} = \frac{1}{1 + d_{ij}}$ where $d_{ij}$ is Euclidean distance across 70 normalized features.</li>
-                <li><b class="text-slate-200">GAT Attention Mechanism:</b> $e_{ij} = \text{LeakyReLU}(a^T [W h_i \parallel W h_j \parallel W_e s_{ij}])$.</li>
-              </ul>
-            </div>
-            <div class="bg-slate-800/60 rounded-xl p-4 border border-slate-700">
-              <h4 class="font-bold text-white mb-2">Neighborhood Properties</h4>
-              <div class="grid grid-cols-2 gap-2 text-center">
-                <div class="bg-slate-950 p-2 rounded-lg"><p class="text-slate-400">Avg Degree</p><p class="text-base font-bold text-blue-400">10.0</p></div>
-                <div class="bg-slate-950 p-2 rounded-lg"><p class="text-slate-400">Edge Weights</p><p class="text-base font-bold text-emerald-400">0.12 - 0.95</p></div>
+            <div class="bg-slate-950 rounded-xl p-4 border border-slate-800">
+              <h4 class="font-bold text-white mb-2">Top <i>k</i>-NN Attended Neighbors</h4>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-[11px]">
+                  <thead class="text-slate-400 border-b border-slate-800">
+                    <tr>
+                      <th class="py-1.5">Neighbor Node</th>
+                      <th class="py-1.5">Ground Truth</th>
+                      <th class="py-1.5">Similarity (<i>s</i><sub>ij</sub>)</th>
+                      <th class="py-1.5">GAT Attention (&alpha;<sub>ij</sub>)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="knnNeighborTableBody" class="divide-y divide-slate-800/60"></tbody>
+                </table>
               </div>
+            </div>
+            <div class="bg-slate-800/50 rounded-xl p-4 border border-slate-700 grid grid-cols-2 gap-2 text-center">
+              <div class="bg-slate-950 p-2 rounded-lg"><p class="text-slate-400">Mean Attention (&alpha;<sub>ij</sub>)</p><p class="text-base font-bold text-blue-400" id="knnMeanAtt">--</p></div>
+              <div class="bg-slate-950 p-2 rounded-lg"><p class="text-slate-400">Malicious Neighbor %</p><p class="text-base font-bold text-rose-400" id="knnMalRatio">--%</p></div>
             </div>
           </div>
         </div>
@@ -359,10 +560,14 @@
 
   <script>
     let currentFedRound = 1;
+    let sampleCatalog = {};
+    let activeFeatures70d = null;
+    let lastAnalysisResult = null;
+    let chartsInitialized = false;
 
     // Tab switching
     function switchTab(tabId) {
-      ['analytics', 'simulator', 'fl-dist', 'knn-viz'].forEach(id => {
+      ['simulator', 'incidents', 'analytics', 'fl-dist', 'knn-viz'].forEach(id => {
         document.getElementById(`panel-${id}`).classList.add('hidden');
         document.getElementById(`tab-${id}`).classList.remove('tab-active');
         document.getElementById(`tab-${id}`).classList.add('text-slate-400');
@@ -370,39 +575,101 @@
       document.getElementById(`panel-${tabId}`).classList.remove('hidden');
       document.getElementById(`tab-${tabId}`).classList.add('tab-active');
       document.getElementById(`tab-${tabId}`).classList.remove('text-slate-400');
-      
-      if(tabId === 'knn-viz') drawKNNGraph();
+
+      if (tabId === 'incidents') loadIncidentsAPI();
+      if (tabId === 'knn-viz') drawKNNGraph();
+      if (tabId === 'analytics' && !chartsInitialized) initAnalyticsCharts();
     }
 
-    // Filter Table II
-    function filterTable() {
-      let input = document.getElementById("classSearch").value.toUpperCase();
-      let table = document.getElementById("classTable");
-      let tr = table.getElementsByTagName("tr");
-      for (let i = 1; i < tr.length - 1; i++) {
-        let td = tr[i].getElementsByTagName("td")[0];
-        if (td) {
-          let txtValue = td.textContent || td.innerText;
-          tr[i].style.display = txtValue.toUpperCase().indexOf(input) > -1 ? "" : "none";
+    function severityBadgeClass(sev) {
+      if (sev === 'Critical') return 'badge bg-rose-500/20 text-rose-400 border border-rose-500/40';
+      if (sev === 'High') return 'badge bg-orange-500/20 text-orange-400 border border-orange-500/40';
+      if (sev === 'Medium') return 'badge bg-amber-500/20 text-amber-400 border border-amber-500/40';
+      return 'badge bg-emerald-500/20 text-emerald-400 border border-emerald-500/40';
+    }
+
+    async function checkHealthAPI() {
+      try {
+        const res = await fetch('/api/health');
+        const d = await res.json();
+        document.getElementById('apiStatusBadge').innerText = `API Online (${d.device.toUpperCase()})`;
+        document.getElementById('ckptStatusBadge').innerText = d.checkpoint_loaded
+          ? `Checkpoint: ${d.active_model}`
+          : `Model: ${d.active_model} (Untrained)`;
+      } catch (e) {
+        document.getElementById('apiStatusBadge').innerText = 'API Offline';
+      }
+    }
+
+    async function switchModelAPI() {
+      const modelKey = document.getElementById('modelSelector').value;
+      try {
+        const res = await fetch(`/api/model/switch?model_key=${encodeURIComponent(modelKey)}`, { method: 'POST' });
+        const d = await res.json();
+        document.getElementById('ckptStatusBadge').innerText = d.checkpoint_loaded
+          ? `Checkpoint: ${d.active_model}`
+          : `Model: ${d.active_model}`;
+        runClosedLoopAnalysis(false);
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    async function loadSamplesCatalog() {
+      try {
+        const res = await fetch('/api/samples');
+        const data = await res.json();
+        const select = document.getElementById('realSampleSelect');
+        let opts = `<option value="">-- Choose Real CICIDS2017 Flow --</option>`;
+        sampleCatalog = {};
+        (data.available_samples || []).forEach(cat => {
+          cat.samples.forEach((s, idx) => {
+            const key = `${cat.class_name}__${idx}`;
+            sampleCatalog[key] = s;
+            opts += `<option value="${key}">${s.sample_id} (Ground Truth: ${cat.class_name})</option>`;
+          });
+        });
+        select.innerHTML = opts;
+
+        // Default select DDoS #1 if available so reviewer sees full threat + SHAP + playbook immediately
+        const ddosKey = Object.keys(sampleCatalog).find(k => k.startsWith('DDoS__0')) || Object.keys(sampleCatalog)[0];
+        if (ddosKey) {
+          select.value = ddosKey;
+          loadRealSample(false);
+        } else {
+          runClosedLoopAnalysis(false);
         }
+      } catch (e) {
+        console.warn('Could not load samples catalog:', e);
+        runClosedLoopAnalysis(false);
       }
     }
 
-    // Preset loader for Live Simulator
-    function loadPreset() {
-      const p = document.getElementById('presetSelect').value;
-      if (p === 'benign') {
-        setSliders(1240, 12, 142, 45);
-      } else if (p === 'dos_hulk') {
-        setSliders(950000, 480, 1400, 2);
-      } else if (p === 'portscan') {
-        setSliders(120, 2, 40, 1);
-      } else if (p === 'patator') {
-        setSliders(45000, 24, 320, 12);
-      } else if (p === 'bot') {
-        setSliders(850000, 60, 210, 120);
+    function loadRealSample(recordInc = false) {
+      const key = document.getElementById('realSampleSelect').value;
+      if (!key || !sampleCatalog[key]) {
+        activeFeatures70d = null;
+        return;
       }
-      runGATInferenceAPI();
+      const sample = sampleCatalog[key];
+      activeFeatures70d = sample.features_70d;
+      const raw = sample.raw_summary || {};
+      setSliders(
+        Math.min(1000000, Math.round(raw.duration || 1000)),
+        Math.min(500, Math.round(raw.packet_count || 5)),
+        Math.min(1500, Math.round(raw.packet_len_mean || 100)),
+        Math.min(500000, Math.round(raw.iat_mean || 50))
+      );
+      document.getElementById('sampleGroundTruthNote').innerHTML =
+        `Loaded authentic CICIDS2017 70-D vector &mdash; Ground Truth: <b class="text-blue-300">${sample.ground_truth}</b>`;
+      runClosedLoopAnalysis(recordInc);
+    }
+
+    function onManualSliderChange() {
+      activeFeatures70d = null;
+      document.getElementById('realSampleSelect').value = '';
+      document.getElementById('sampleGroundTruthNote').innerText = 'Using manual telemetry sliders (standardized via training scaler).';
+      updateSliders();
     }
 
     function setSliders(dur, pkt, len, iat) {
@@ -420,192 +687,394 @@
       document.getElementById('valIAT').innerText = document.getElementById('inputIAT').value;
     }
 
-    // Call REST API for prediction
-    async function runGATInferenceAPI() {
-      const duration = parseFloat(document.getElementById('inputDuration').value);
-      const packet_count = parseInt(document.getElementById('inputPackets').value);
-      const packet_len_mean = parseFloat(document.getElementById('inputPktLen').value);
-      const iat_mean = parseFloat(document.getElementById('inputIAT').value);
+    async function runClosedLoopAnalysis(recordIncident = true) {
+      const btn = document.getElementById('analyzeBtn');
+      btn.disabled = true;
+      btn.innerText = 'Computing GAT + SHAP + Severity...';
+
+      const payload = {
+        duration: parseFloat(document.getElementById('inputDuration').value),
+        packet_count: parseInt(document.getElementById('inputPackets').value),
+        packet_len_mean: parseFloat(document.getElementById('inputPktLen').value),
+        iat_mean: parseFloat(document.getElementById('inputIAT').value),
+        features_70d: activeFeatures70d,
+        source_org: document.getElementById('sourceOrgSelect').value,
+        include_shap: true,
+        record_incident: recordIncident,
+        auto_mitigate: document.getElementById('autoMitigateToggle').checked
+      };
 
       try {
         const response = await fetch('/api/predict/flow', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ duration, packet_count, packet_len_mean, iat_mean })
+          body: JSON.stringify(payload)
         });
         const data = await response.json();
-        
-        if(data && data.prediction) {
-          const pred = data.prediction;
-          document.getElementById('predClassLabel').innerText = pred.predicted_class;
-          document.getElementById('predConfidence').innerText = pred.confidence + "%";
-          document.getElementById('predMaliciousStatus').innerText = pred.is_malicious ? "THREAT DETECTED" : "BENIGN CLEAR";
-          document.getElementById('predMaliciousStatus').className = pred.is_malicious ? "text-xl font-bold text-rose-400 mt-1" : "text-xl font-bold text-emerald-400 mt-1";
-          
-          document.getElementById('predStatusBadge').innerText = pred.predicted_class.toUpperCase();
-          document.getElementById('predStatusBadge').className = pred.is_malicious ? "badge bg-rose-500/20 text-rose-400 border border-rose-500/30" : "badge bg-emerald-500/20 text-emerald-400 border border-emerald-500/30";
-
-          let html = "";
-          pred.top_3_predictions.forEach(item => {
-            const barColor = item.class === "BENIGN" ? "bg-emerald-500" : "bg-rose-500";
-            html += `
-              <div>
-                <div class="flex justify-between text-xs text-slate-300 mb-1">
-                  <span>${item.class}</span>
-                  <span class="font-mono">${item.probability}%</span>
-                </div>
-                <div class="w-full bg-slate-800 rounded-full h-2">
-                  <div class="${barColor} h-2 rounded-full" style="width: ${Math.max(item.probability, 2)}%"></div>
-                </div>
-              </div>
-            `;
-          });
-          document.getElementById('softmaxBars').innerHTML = html;
-        }
+        lastAnalysisResult = data;
+        renderAnalysisResult(data);
+        loadIncidentsAPI();
       } catch (err) {
-        console.warn("API fallback to local simulation:", err);
+        console.error('Inference error:', err);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg> Run Closed-Loop GAT + SHAP Analysis`;
       }
     }
 
-    // CSV File Upload API
+    function renderAnalysisResult(data) {
+      const pred = data.prediction;
+      const sev = data.severity;
+      const exp = data.explanation;
+      const resp = data.response_recommendation;
+      const inc = data.incident;
+
+      // 1. Prediction
+      document.getElementById('predClassLabel').innerText = pred.predicted_class;
+      document.getElementById('predConfidence').innerText = pred.confidence + '%';
+      document.getElementById('predConfidence').className = pred.is_malicious ? 'text-lg font-bold text-rose-400 mt-0.5' : 'text-lg font-bold text-emerald-400 mt-0.5';
+      document.getElementById('predStatusBadge').innerText = pred.is_malicious ? 'THREAT DETECTED' : 'BENIGN CLEAR';
+      document.getElementById('predStatusBadge').className = pred.is_malicious
+        ? 'badge bg-rose-500/20 text-rose-400 border border-rose-500/30'
+        : 'badge bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
+
+      let sHtml = '';
+      pred.top_3_predictions.forEach(item => {
+        const barColor = item.class === 'BENIGN' ? 'bg-emerald-500' : 'bg-rose-500';
+        sHtml += `
+          <div>
+            <div class="flex justify-between text-xs text-slate-300 mb-1">
+              <span>${item.class}</span>
+              <span class="font-mono">${item.probability}%</span>
+            </div>
+            <div class="w-full bg-slate-800 rounded-full h-2">
+              <div class="${barColor} h-2 rounded-full" style="width: ${Math.max(item.probability, 2)}%"></div>
+            </div>
+          </div>`;
+      });
+      document.getElementById('softmaxBars').innerHTML = sHtml;
+
+      // 2. Severity
+      document.getElementById('sevLevelBadge').innerText = sev.severity_level.toUpperCase();
+      document.getElementById('sevLevelBadge').className = severityBadgeClass(sev.severity_level);
+      document.getElementById('sevRiskScore').innerText = `${sev.risk_score} / 100`;
+      const barColor = sev.severity_level === 'Critical' ? 'bg-rose-500'
+        : sev.severity_level === 'High' ? 'bg-orange-500'
+        : sev.severity_level === 'Medium' ? 'bg-amber-500' : 'bg-emerald-500';
+      document.getElementById('sevRiskBar').className = `${barColor} h-2.5 rounded-full transition-all`;
+      document.getElementById('sevRiskBar').style.width = `${Math.max(sev.risk_score, 4)}%`;
+      document.getElementById('sevCategory').innerText = sev.threat_category;
+      document.getElementById('sevSla').innerText = sev.sla_target;
+      document.getElementById('facImpact').innerText = sev.factors.base_attack_impact;
+      document.getElementById('facBehavior').innerText = sev.factors.behavioral_anomaly_score;
+      document.getElementById('facNeighbors').innerText = sev.factors.knn_malicious_neighbor_density + '%';
+      document.getElementById('facCwe').innerText = sev.cwe_reference;
+
+      // 3. SHAP Explanations
+      if (exp) {
+        document.getElementById('shapSummaryText').innerText = exp.summary;
+        document.getElementById('shapMethodBadge').innerText = exp.method;
+        const maxAbs = Math.max(...exp.top_features.map(f => Math.abs(f.shap_value)), 1e-5);
+        let shapHtml = '';
+        exp.top_features.forEach(f => {
+          const isPos = f.shap_value >= 0;
+          const pctW = Math.max(4, Math.min(100, (Math.abs(f.shap_value) / maxAbs) * 100));
+          const barCls = isPos ? 'bg-rose-500' : 'bg-emerald-500';
+          const txtCls = isPos ? 'text-rose-400' : 'text-emerald-400';
+          shapHtml += `
+            <div class="grid grid-cols-12 items-center gap-2 text-xs">
+              <div class="col-span-5 sm:col-span-4 truncate font-medium text-slate-200" title="${f.feature}">${f.feature}</div>
+              <div class="col-span-4 sm:col-span-5 bg-slate-950 rounded-full h-2.5 border border-slate-800 overflow-hidden">
+                <div class="${barCls} h-full rounded-full" style="width: ${pctW}%"></div>
+              </div>
+              <div class="col-span-3 text-right font-mono ${txtCls}">
+                ${f.shap_value >= 0 ? '+' : ''}${f.shap_value.toFixed(4)} <span class="text-slate-500">(${f.impact_pct}%)</span>
+              </div>
+            </div>`;
+        });
+        document.getElementById('shapFeatureBars').innerHTML = shapHtml;
+      }
+
+      // 4. Incident Response Playbook
+      document.getElementById('playbookIdBadge').innerText = resp.playbook_id;
+      document.getElementById('execModeBadge').innerText = resp.execution_mode;
+      document.getElementById('respPrimaryAction').innerText = resp.primary_action;
+      document.getElementById('respStepsList').innerHTML = resp.steps.map(s => `<li>${s}</li>`).join('');
+      document.getElementById('respCommandBox').innerText = resp.enforcement_command;
+      document.getElementById('btnExecuteMitigation').disabled = !pred.is_malicious;
+      document.getElementById('closedLoopInlineMsg').innerText = '';
+
+      if (inc) {
+        document.getElementById('incidentStatusBadge').innerText = `${inc.incident_id}: ${inc.status}`;
+        document.getElementById('incidentStatusBadge').className = 'badge bg-blue-500/20 text-blue-300 border border-blue-500/30';
+      } else {
+        document.getElementById('incidentStatusBadge').innerText = pred.is_malicious ? 'Preview Mode (Click Run to Log)' : 'Allowed (Benign)';
+        document.getElementById('incidentStatusBadge').className = 'badge bg-slate-800 text-slate-300';
+      }
+
+      // Update live k-NN inspector if visible
+      if (!document.getElementById('panel-knn-viz').classList.contains('hidden')) {
+        drawKNNGraph();
+      }
+    }
+
+    async function executeCurrentPlaybook() {
+      if (!lastAnalysisResult) return;
+      if (!lastAnalysisResult.incident) {
+        await runClosedLoopAnalysis(true);
+      }
+      const inc = lastAnalysisResult?.incident;
+      if (!inc) return;
+      const res = await fetch('/api/response/execute', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          incident_id: inc.incident_id,
+          action_status: 'Mitigation Enforced (Firewall/SOC)',
+          notes: 'Executed via Closed-Loop Dashboard'
+        })
+      });
+      const data = await res.json();
+      if (data.incident) {
+        lastAnalysisResult.incident = data.incident;
+        document.getElementById('incidentStatusBadge').innerText = `${data.incident.incident_id}: ${data.incident.status}`;
+        document.getElementById('closedLoopInlineMsg').innerText = 'Mitigation executed & logged to SOC queue.';
+        loadIncidentsAPI();
+      }
+    }
+
+    async function submitFeedbackForCurrent(isFalsePositive) {
+      if (!lastAnalysisResult) return;
+      const predCls = lastAnalysisResult.prediction.predicted_class;
+      let trueCls = predCls;
+      if (isFalsePositive) {
+        trueCls = prompt(`Predicted '${predCls}'. Enter verified ground-truth class (e.g., BENIGN):`, 'BENIGN') || 'BENIGN';
+      }
+      const res = await fetch('/api/closed-loop/feedback', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          predicted_class: predCls,
+          true_class: trueCls,
+          is_false_positive: isFalsePositive,
+          client_org: document.getElementById('sourceOrgSelect').value,
+          incident_id: lastAnalysisResult.incident?.incident_id || null,
+          features_70d: activeFeatures70d
+        })
+      });
+      const d = await res.json();
+      document.getElementById('closedLoopInlineMsg').innerText =
+        `Recorded ${d.feedback_entry.verdict} (Buffer: ${d.retraining_buffer_size})`;
+      loadIncidentsAPI();
+    }
+
     async function uploadCSVFile(file) {
-      if(!file) return;
+      if (!file) return;
       const formData = new FormData();
       formData.append('file', file);
-
       try {
-        const response = await fetch('/api/predict/csv', {
-          method: 'POST',
-          body: formData
-        });
-        const data = await response.json();
-
-        if(data && data.total_flows_audited) {
+        const res = await fetch('/api/predict/csv', { method: 'POST', body: formData });
+        const data = await res.json();
+        if (data && data.total_flows_audited) {
           document.getElementById('csvFilename').innerText = data.filename;
-          document.getElementById('csvTotalFlows').innerText = `${data.total_flows_audited} Flows Audited`;
+          document.getElementById('csvTotalFlows').innerText = `${data.total_flows_audited} Flows`;
           document.getElementById('csvBenignCount').innerText = data.benign_flows;
           document.getElementById('csvMaliciousCount').innerText = data.malicious_flows;
           document.getElementById('csvThreatPct').innerText = `${data.malicious_percentage}%`;
+          const sev = data.severity_distribution || {};
+          document.getElementById('csvSeverityBreakdown').innerText =
+            `Severity Triage -> Critical: ${sev.Critical || 0} | High: ${sev.High || 0} | Medium: ${sev.Medium || 0} | Low: ${sev.Low || 0}`;
+          const shapBox = document.getElementById('csvTopShapSummary');
+          if (data.top_threat_explanation) {
+            shapBox.innerText = 'Top Threat SHAP: ' + data.top_threat_explanation.summary;
+            shapBox.classList.remove('hidden');
+          } else {
+            shapBox.classList.add('hidden');
+          }
           document.getElementById('csvResultContainer').classList.remove('hidden');
         }
-      } catch(err) {
-        alert("Error uploading CSV: " + err);
+      } catch (err) {
+        alert('Error uploading CSV: ' + err);
       }
     }
 
-    // Simulate FedAvg Round API
-    async function simulateFedAvgRoundAPI() {
+    async function loadIncidentsAPI() {
       try {
-        const response = await fetch(`/api/federated/simulate?round_number=${currentFedRound}`, { method: 'POST' });
-        const data = await response.json();
-        
-        if(data) {
-          document.getElementById('fedSimLog').innerHTML = `<span class="text-purple-400">FedAvg Server Log (Round ${data.round}/10):</span> ${data.status} | Global Acc: <b class="text-emerald-400">${data.global_accuracy}%</b> | Weighted-F1: <b class="text-blue-400">${data.global_weighted_f1}%</b> | Loss: ${data.global_loss}`;
-          currentFedRound = currentFedRound >= 10 ? 1 : currentFedRound + 1;
-        }
-      } catch(err) {
-        console.warn("FedAvg API fallback:", err);
-      }
-    }
-
-    // Populate Table II from API
-    async function loadTableIIMetrics() {
-      try {
-        const res = await fetch('/api/metrics');
+        const res = await fetch('/api/incidents');
         const data = await res.json();
-        if(data && data.class_wise_metrics) {
-          let html = "";
-          data.class_wise_metrics.forEach(row => {
-            let statusBadge = "bg-blue-500/20 text-blue-400";
-            if(row.status === "Optimal") statusBadge = "bg-emerald-500/20 text-emerald-400";
-            else if(row.status === "Rare" || row.status === "Extreme Rare") statusBadge = "bg-rose-500/20 text-rose-400";
+        const sev = data.severity_summary || {};
+        document.getElementById('sevCountCritical').innerText = sev.Critical || 0;
+        document.getElementById('sevCountHigh').innerText = sev.High || 0;
+        document.getElementById('sevCountMedium').innerText = sev.Medium || 0;
+        document.getElementById('sevCountLow').innerText = sev.Low || 0;
+        document.getElementById('clBufferCount').innerText = data.closed_loop_buffer_size || 0;
+        document.getElementById('kpiIncidentCount').innerText = (data.incidents || []).length;
+        document.getElementById('kpiBufferCount').innerText = data.closed_loop_buffer_size || 0;
 
-            html += `
-              <tr class="hover:bg-slate-800/40">
-                <td class="py-2.5 px-4 font-semibold text-white">${row.class}</td>
-                <td class="py-2.5 px-4">${row.prec}</td>
-                <td class="py-2.5 px-4">${row.rec}</td>
-                <td class="py-2.5 px-4 text-emerald-400 font-medium">${row.f1_cent}</td>
-                <td class="py-2.5 px-4">${row.f1_iid}</td>
-                <td class="py-2.5 px-4 text-amber-400">${row.f1_noniid}</td>
-                <td class="py-2.5 px-4"><span class="badge ${statusBadge}">${row.status}</span></td>
-              </tr>
-            `;
-          });
-          document.getElementById('classTableBody').innerHTML = html;
-        }
-      } catch(err) {
-        console.warn("Metrics API load error:", err);
+        document.getElementById('incidentTableBody').innerHTML = (data.incidents || []).map(inc => `
+          <tr class="hover:bg-slate-800/40">
+            <td class="py-2.5 px-3 font-mono text-white">${inc.incident_id}</td>
+            <td class="py-2.5 px-3">${inc.source_org}</td>
+            <td class="py-2.5 px-3 font-semibold text-white">${inc.predicted_class}</td>
+            <td class="py-2.5 px-3"><span class="${severityBadgeClass(inc.severity_level)}">${inc.severity_level} (${inc.risk_score})</span></td>
+            <td class="py-2.5 px-3 text-slate-400 max-w-xs truncate" title="${inc.top_shap_trigger}">${inc.top_shap_trigger}</td>
+            <td class="py-2.5 px-3 text-blue-300">${inc.recommended_action}</td>
+            <td class="py-2.5 px-3"><span class="badge bg-slate-800 text-slate-200">${inc.status}</span></td>
+            <td class="py-2.5 px-3">
+              <button onclick="executeIncidentRow('${inc.incident_id}')" class="bg-blue-600/80 hover:bg-blue-500 text-white px-2.5 py-1 rounded-lg text-[11px]">Enforce</button>
+            </td>
+          </tr>
+        `).join('');
+
+        document.getElementById('feedbackTableBody').innerHTML = (data.closed_loop_feedback || []).length
+          ? data.closed_loop_feedback.map(fb => `
+              <tr>
+                <td class="py-2 px-3 font-mono text-white">${fb.feedback_id}</td>
+                <td class="py-2 px-3">${fb.client_org}</td>
+                <td class="py-2 px-3">${fb.predicted_class}</td>
+                <td class="py-2 px-3 text-emerald-400 font-semibold">${fb.verified_label}</td>
+                <td class="py-2 px-3">${fb.verdict}</td>
+                <td class="py-2 px-3 text-slate-400">${fb.timestamp}</td>
+              </tr>`).join('')
+          : `<tr><td colspan="6" class="py-3 px-3 text-center text-slate-500">No analyst feedback recorded yet. Confirm TP or Flag FP from the Analyzer tab.</td></tr>`;
+      } catch (e) {
+        console.warn(e);
       }
     }
 
-    // Canvas k-NN Graph Inspector
+    async function executeIncidentRow(incidentId) {
+      await fetch('/api/response/execute', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ incident_id: incidentId, action_status: 'Host Isolated / Blocked' })
+      });
+      loadIncidentsAPI();
+    }
+
+    async function triggerClosedLoopAdaptAPI() {
+      const res = await fetch('/api/closed-loop/adapt', { method: 'POST' });
+      const data = await res.json();
+      const cy = data.adaptation_cycle;
+      document.getElementById('adaptationStatusBox').innerHTML =
+        `<b class="text-emerald-400">[${cy.cycle_id}]</b> ${cy.status} &mdash; Samples: ${cy.samples_consumed}, FP Corrections: ${cy.fp_corrections_applied}, Est. FPR Drop: -${cy.expected_fpr_reduction_pct}%`;
+    }
+
     function drawKNNGraph() {
       const canvas = document.getElementById('canvasGraph');
-      if(!canvas) return;
+      if (!canvas) return;
       const ctx = canvas.getContext('2d');
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      const center = { x: 200, y: 150, label: "Target Flow (v_i)", color: "#3b82f6" };
-      const neighbors = [
-        { x: 100, y: 70, label: "DDoS (v1)", weight: "0.92", color: "#ef4444" },
-        { x: 290, y: 60, label: "DDoS (v2)", weight: "0.88", color: "#ef4444" },
-        { x: 80, y: 200, label: "DDoS (v3)", weight: "0.85", color: "#ef4444" },
-        { x: 320, y: 220, label: "Benign (vk)", weight: "0.12", color: "#10b981" },
-        { x: 200, y: 260, label: "DoS Hulk (v4)", weight: "0.78", color: "#f59e0b" },
+      const topo = lastAnalysisResult?.graph_topology;
+      const pred = lastAnalysisResult?.prediction;
+      const neighbors = (topo && topo.neighbors && topo.neighbors.length > 0) ? topo.neighbors : [
+        { node_id: 1, label: 'DDoS', is_malicious: true, similarity: 0.92, attention_weight: 0.24 },
+        { node_id: 2, label: 'DDoS', is_malicious: true, similarity: 0.88, attention_weight: 0.21 },
+        { node_id: 3, label: 'BENIGN', is_malicious: false, similarity: 0.41, attention_weight: 0.08 }
       ];
 
-      neighbors.forEach(n => {
+      document.getElementById('knnTargetLabel').innerText = `Target: ${pred ? pred.predicted_class : 'DDoS'} (${pred ? pred.confidence : 99}%)`;
+      document.getElementById('knnMeanAtt').innerText = topo ? topo.mean_attention_weight : '0.18';
+      document.getElementById('knnMalRatio').innerText = topo ? Math.round(topo.malicious_neighbor_ratio * 100) + '%' : '67%';
+
+      const cx = canvas.width / 2, cy = canvas.height / 2;
+      const radius = 112;
+      const nCount = neighbors.length;
+
+      document.getElementById('knnNeighborTableBody').innerHTML = neighbors.map(n => `
+        <tr>
+          <td class="py-1.5 font-mono text-slate-300">Flow #${n.node_id}</td>
+          <td class="py-1.5 ${n.is_malicious ? 'text-rose-400' : 'text-emerald-400'} font-semibold">${n.label}</td>
+          <td class="py-1.5">${n.similarity}</td>
+          <td class="py-1.5 text-blue-300 font-mono">${n.attention_weight}</td>
+        </tr>`).join('');
+
+      neighbors.forEach((n, idx) => {
+        const angle = (2 * Math.PI * idx) / nCount - Math.PI / 2;
+        const nx = cx + radius * Math.cos(angle);
+        const ny = cy + radius * Math.sin(angle);
+
         ctx.beginPath();
-        ctx.moveTo(center.x, center.y);
-        ctx.lineTo(n.x, n.y);
-        ctx.strokeStyle = n.weight > 0.5 ? 'rgba(59, 130, 246, 0.6)' : 'rgba(148, 163, 184, 0.3)';
-        ctx.lineWidth = parseFloat(n.weight) * 3;
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(nx, ny);
+        ctx.strokeStyle = n.is_malicious ? 'rgba(244, 63, 94, 0.65)' : 'rgba(16, 185, 129, 0.45)';
+        ctx.lineWidth = Math.max(1.2, Math.min(5, n.attention_weight * 14));
         ctx.stroke();
 
-        const midX = (center.x + n.x) / 2;
-        const midY = (center.y + n.y) / 2;
+        const mx = (cx + nx) / 2, my = (cy + ny) / 2;
         ctx.fillStyle = '#94a3b8';
         ctx.font = '10px sans-serif';
-        ctx.fillText(`s_ij=${n.weight}`, midX - 10, midY - 4);
-      });
+        ctx.textAlign = 'center';
+        ctx.fillText(`a=${n.attention_weight}`, mx, my - 3);
 
-      neighbors.forEach(n => {
         ctx.beginPath();
-        ctx.arc(n.x, n.y, 16, 0, 2 * Math.PI);
-        ctx.fillStyle = n.color;
+        ctx.arc(nx, ny, 14, 0, 2 * Math.PI);
+        ctx.fillStyle = n.is_malicious ? '#e11d48' : '#10b981';
         ctx.fill();
-        ctx.strokeStyle = '#fff';
+        ctx.strokeStyle = '#e2e8f0';
         ctx.lineWidth = 1.5;
         ctx.stroke();
 
         ctx.fillStyle = '#f8fafc';
         ctx.font = '10px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(n.label, n.x, n.y + 28);
+        ctx.fillText(n.label.slice(0, 12), nx, ny + 25);
       });
 
       ctx.beginPath();
-      ctx.arc(center.x, center.y, 22, 0, 2 * Math.PI);
-      ctx.fillStyle = center.color;
+      ctx.arc(cx, cy, 22, 0, 2 * Math.PI);
+      ctx.fillStyle = pred && pred.is_malicious ? '#dc2626' : '#2563eb';
       ctx.fill();
-      ctx.strokeStyle = '#60a5fa';
+      ctx.strokeStyle = '#93c5fd';
       ctx.lineWidth = 3;
       ctx.stroke();
 
-      ctx.fillStyle = '#fff';
-      ctx.font = 'bold 11px sans-serif';
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 10px sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(center.label, center.x, center.y + 36);
+      ctx.fillText('TARGET', cx, cy + 4);
     }
 
-    // On Load Setup
-    window.onload = function() {
-      updateSliders();
-      loadTableIIMetrics();
-      runGATInferenceAPI();
+    function filterTable() {
+      const input = document.getElementById('classSearch').value.toUpperCase();
+      const tr = document.getElementById('classTable').getElementsByTagName('tr');
+      for (let i = 1; i < tr.length - 1; i++) {
+        const td = tr[i].getElementsByTagName('td')[0];
+        if (td) tr[i].style.display = td.textContent.toUpperCase().includes(input) ? '' : 'none';
+      }
+    }
 
-      // Chart 1: Literature Baseline
+    async function loadTableIIMetrics() {
+      try {
+        const res = await fetch('/api/metrics');
+        const data = await res.json();
+        document.getElementById('classTableBody').innerHTML = (data.class_wise_metrics || []).map(row => {
+          let cls = 'bg-blue-500/20 text-blue-400';
+          if (row.status === 'Optimal') cls = 'bg-emerald-500/20 text-emerald-400';
+          else if (row.status === 'Rare' || row.status === 'Extreme Rare') cls = 'bg-rose-500/20 text-rose-400';
+          return `
+            <tr class="hover:bg-slate-800/40">
+              <td class="py-2.5 px-4 font-semibold text-white">${row.class}</td>
+              <td class="py-2.5 px-4">${row.prec}</td>
+              <td class="py-2.5 px-4">${row.rec}</td>
+              <td class="py-2.5 px-4 text-emerald-400 font-medium">${row.f1_cent}</td>
+              <td class="py-2.5 px-4">${row.f1_iid}</td>
+              <td class="py-2.5 px-4 text-amber-400">${row.f1_noniid}</td>
+              <td class="py-2.5 px-4"><span class="badge ${cls}">${row.status}</span></td>
+            </tr>`;
+        }).join('');
+      } catch (e) { console.warn(e); }
+    }
+
+    async function simulateFedAvgRoundAPI() {
+      const res = await fetch(`/api/federated/simulate?round_number=${currentFedRound}`, { method: 'POST' });
+      const data = await res.json();
+      document.getElementById('fedSimLog').innerHTML =
+        `<span class="text-purple-400">FedAvg Server Log (Round ${data.round}/10):</span> ${data.status} | Global Acc: <b class="text-emerald-400">${data.global_accuracy}%</b> | Weighted-F1: <b class="text-blue-400">${data.global_weighted_f1}%</b> | Loss: ${data.global_loss}`;
+      currentFedRound = currentFedRound >= 10 ? 1 : currentFedRound + 1;
+    }
+
+    function initAnalyticsCharts() {
+      chartsInitialized = true;
       new Chart(document.getElementById('chartLiterature'), {
         type: 'bar',
         data: {
@@ -616,14 +1085,12 @@
           ]
         },
         options: {
-          responsive: true,
-          maintainAspectRatio: false,
+          responsive: true, maintainAspectRatio: false,
           scales: { y: { min: 90, max: 100, ticks: { color: '#94a3b8' }, grid: { color: '#334155' } }, x: { ticks: { color: '#94a3b8' } } },
           plugins: { legend: { labels: { color: '#f8fafc' } } }
         }
       });
 
-      // Chart 2: Regimes
       new Chart(document.getElementById('chartRegimes'), {
         type: 'bar',
         data: {
@@ -635,14 +1102,14 @@
           ]
         },
         options: {
-          responsive: true,
-          maintainAspectRatio: false,
+          responsive: true, maintainAspectRatio: false,
           scales: { y: { min: 50, max: 100, ticks: { color: '#94a3b8' }, grid: { color: '#334155' } }, x: { ticks: { color: '#94a3b8' } } },
           plugins: { legend: { labels: { color: '#f8fafc' } } }
         }
       });
+    }
 
-      // Chart 3: Dirichlet Skew
+    function initDirichletChart() {
       new Chart(document.getElementById('chartDirichlet'), {
         type: 'bar',
         data: {
@@ -656,12 +1123,20 @@
           ]
         },
         options: {
-          responsive: true,
-          maintainAspectRatio: false,
+          responsive: true, maintainAspectRatio: false,
           scales: { x: { stacked: true, ticks: { color: '#94a3b8' } }, y: { stacked: true, ticks: { color: '#94a3b8' }, grid: { color: '#334155' } } },
           plugins: { legend: { labels: { color: '#f8fafc' } } }
         }
       });
+    }
+
+    window.onload = function() {
+      updateSliders();
+      checkHealthAPI();
+      loadTableIIMetrics();
+      loadSamplesCatalog();
+      loadIncidentsAPI();
+      initDirichletChart();
     };
   </script>
 </body>

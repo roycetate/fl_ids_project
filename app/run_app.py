@@ -15,7 +15,7 @@ if str(ROOT_DIR) not in sys.path:
 def check_dependencies():
     """Verify required libraries are installed."""
     missing = []
-    for pkg in ["fastapi", "uvicorn", "pydantic", "torch", "pandas", "numpy"]:
+    for pkg in ["fastapi", "uvicorn", "pydantic", "torch", "pandas", "numpy", "joblib", "shap"]:
         try:
             __import__(pkg)
         except ImportError:
